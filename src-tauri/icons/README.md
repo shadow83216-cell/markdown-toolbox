@@ -1,1 +1,1 @@
-此目录预留 Windows 安装包图标。首版原型使用默认图标，发布前替换为 Markdown 文档页 + 青绿色菱形光标的品牌图标。
+图标由 Tauri CLI 从 `icon-md-preview.png` 生成。`icon.png` 用于通用打包，`icon.icns` 用于 macOS，`icon.ico` 用于 Windows。
