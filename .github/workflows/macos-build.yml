@@ -24,13 +24,15 @@ jobs:
           version: 11
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build macOS DMG
-        run: pnpm tauri build --bundles dmg
+        run: pnpm tauri build --target universal-apple-darwin --bundles dmg
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v4
         with:
-          name: markdown-toolbox-macos
-          path: src-tauri/target/release/bundle/dmg/*.dmg
+          name: markdown-toolbox-macos-universal
+          path: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
           if-no-files-found: error

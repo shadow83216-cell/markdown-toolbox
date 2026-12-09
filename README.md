@@ -53,7 +53,7 @@ pnpm tauri dev
 pnpm tauri build --bundles dmg
 ```
 
-DMG 位于 `src-tauri/target/release/bundle/dmg/`。GitHub Actions 也会在向 `main` 推送或手动运行 macOS build 工作流时生成 DMG。该构建未签名与公证，首次打开时请在 Finder 中按住 Control 点按应用并选择“打开”。
+DMG 位于 `src-tauri/target/release/bundle/dmg/`。GitHub Actions 会在向 `main` 推送或手动运行 macOS build 工作流时生成 universal DMG，同时支持 Apple Silicon 和 Intel。该构建未签名与公证，首次打开时请在 Finder 中按住 Control 点按应用并选择“打开”。
 
 macOS 版的 PDF 导出会打开系统打印窗口。选择左下角“PDF”菜单中的“存储为 PDF”即可保存。
 
